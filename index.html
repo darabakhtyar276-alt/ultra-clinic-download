@@ -10,10 +10,27 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Ultra Clinic" />
     <title>Ultra Clinic | ألترا كلينك</title>
-    <script type="module" crossorigin src="./assets/index-Bd0tFS1u.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-O4H8EfKf.css">
+    <script>
+      (function () {
+        var err = '';
+        window.addEventListener('error', function (e) { if (!err && e && e.message) err = e.message; });
+        setTimeout(function () {
+          var t = document.getElementById('uc-boot-text');
+          if (!t) return;
+          var v = (navigator.userAgent.match(/Version\/[\d.]+/) || [''])[0];
+          t.innerHTML = 'لم يفتح البرنامج على هذا الجهاز. تأكد من الإنترنت ثم أعد فتح الصفحة، أو حدّث نظام الآيباد من الإعدادات.<br>إذا بقيت المشكلة أرسل صورة هذه الشاشة إلى واتساب <span dir="ltr">07705534848</span><br><small dir="ltr"></small>';
+          t.querySelector('small').textContent = v + ' ' + err;
+        }, 20000);
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-8MEI1fxv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-6AWP6qPT.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="uc-boot" style="font-family:-apple-system,Arial,sans-serif;max-width:560px;margin:18vh auto 0;padding:24px;text-align:center;color:#1b3a52;line-height:1.9">
+      <img src="./icon-192.png" width="84" height="84" alt="" />
+      <p style="font-size:20px;font-weight:700;margin:12px 0 4px">ألترا كلينك</p>
+      <p id="uc-boot-text">جارٍ فتح البرنامج… · Opening…</p>
+    </div></div>
   </body>
 </html>
