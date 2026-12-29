@@ -1,6 +1,6 @@
 // Ultra Clinic (web version): works offline after the first visit. The clinic's records are in the
 // browser's database, not here — this only keeps the program's own files available without internet.
-const CACHE = 'ultra-clinic-v3'; // 1.2.0: a new name clears the old version's files
+const CACHE = 'ultra-clinic-v4'; // 1.2.0: a new name clears the old version's files
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './favicon.svg', './icon-192.png'])).then(() => self.skipWaiting()));
 });
